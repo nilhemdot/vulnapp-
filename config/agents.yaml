@@ -1,0 +1,60 @@
+# Agent definitions and role configurations
+agents:
+  bug_bounty:
+    name: BugBounty
+    role: bug_bounty
+    description: Expert bug bounty hunter for web application security
+    tools:
+      - network_subfinder_enum
+      - network_nmap_scan
+      - network_nuclei_scan
+      - web_ffuf_fuzz
+      - web_sqlmap_test
+      - web_nikto_scan
+
+  ctf_solver:
+    name: CTFSolver
+    role: ctf_solver
+    description: CTF challenge solver across web, crypto, pwn, forensics
+    tools:
+      - network_nmap_scan
+      - web_ffuf_fuzz
+      - web_sqlmap_test
+      - binary_checksec_binary
+      - binary_strings_extract
+      - binary_objdump_disassemble
+      - auth_hashcat_crack
+
+  cve_intel:
+    name: CVEIntel
+    role: cve_intelligence
+    description: CVE intelligence analyst for vulnerability research
+    tools:
+      - network_nuclei_scan
+      - network_nmap_scan
+
+  exploit_gen:
+    name: ExploitGen
+    role: exploit_generator
+    description: Exploit developer for PoC generation
+    tools:
+      - binary_checksec_binary
+      - binary_strings_extract
+      - binary_objdump_disassemble
+      - web_sqlmap_test
+      - network_nmap_scan
+
+  pentest_reporter:
+    name: PentestReporter
+    role: pentest_reporter
+    description: Professional pentest report generator
+    tools: []
+
+  cloud_auditor:
+    name: CloudAuditor
+    role: cloud_auditor
+    description: Cloud security auditor for AWS/GCP/Azure/K8s
+    tools:
+      - cloud_prowler_scan
+      - cloud_trivy_scan
+      - cloud_kube_bench_audit

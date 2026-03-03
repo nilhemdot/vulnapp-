@@ -1,0 +1,86 @@
+# Attack chain rules for deterministic tool selection
+phases:
+  - name: reconnaissance
+    tools:
+      - name: subfinder
+        target_types: [domain, web]
+        priority: 1
+      - name: amass
+        target_types: [domain]
+        priority: 2
+      - name: theharvester
+        target_types: [domain, organization]
+        priority: 3
+
+  - name: scanning
+    tools:
+      - name: nmap
+        target_types: [host, network, domain, web]
+        priority: 1
+      - name: masscan
+        target_types: [network]
+        conditions:
+          subnet_size_gt: 24
+        priority: 2
+      - name: nuclei
+        target_types: [web, host]
+        requires_from_phase: reconnaissance
+        priority: 3
+      - name: nikto
+        target_types: [web]
+        conditions:
+          has_service: http
+        priority: 4
+
+  - name: enumeration
+    tools:
+      - name: ffuf
+        target_types: [web]
+        conditions:
+          has_service: http
+        priority: 1
+      - name: enum4linux-ng
+        target_types: [host]
+        conditions:
+          has_service: smb
+        priority: 2
+      - name: wpscan
+        target_types: [web]
+        conditions:
+          has_tech: wordpress
+        priority: 3
+
+  - name: exploitation
+    tools:
+      - name: sqlmap
+        target_types: [web]
+        conditions:
+          has_params: true
+        priority: 1
+      - name: hydra
+        target_types: [host]
+        conditions:
+          has_service: [ssh, ftp, rdp]
+        priority: 2
+
+chain_templates:
+  web_full:
+    phases: [reconnaissance, scanning, enumeration, exploitation]
+    description: "Full web application assessment"
+
+  network_quick:
+    phases: [scanning, enumeration]
+    description: "Quick network service scan"
+
+  cloud_audit:
+    phases: [reconnaissance, scanning]
+    tools_override: [prowler, trivy, kube-bench]
+    description: "Cloud infrastructure security audit"
+
+  ctf_web:
+    phases: [scanning, enumeration, exploitation]
+    description: "CTF web challenge workflow"
+
+  subdomain_recon:
+    phases: [reconnaissance, scanning]
+    description: "Subdomain discovery and initial scanning"

@@ -1,0 +1,91 @@
+# Tool registry with categories and metadata
+tools:
+  # Network reconnaissance
+  network:
+    nmap:
+      description: Port scanning and service detection
+      binary: nmap
+      timeout: 600
+      categories: [recon, network]
+    subfinder:
+      description: Subdomain enumeration
+      binary: subfinder
+      timeout: 300
+      categories: [recon, subdomain]
+    nuclei:
+      description: Vulnerability scanning with templates
+      binary: nuclei
+      timeout: 1800
+      categories: [vuln, scanning]
+    dig:
+      description: DNS lookup
+      binary: dig
+      timeout: 30
+      categories: [recon, dns]
+
+  # Web application testing
+  web:
+    ffuf:
+      description: Directory and file fuzzing
+      binary: ffuf
+      timeout: 600
+      categories: [web, fuzzing]
+    sqlmap:
+      description: SQL injection testing
+      binary: sqlmap
+      timeout: 900
+      categories: [web, sqli]
+    nikto:
+      description: Web server vulnerability scanner
+      binary: nikto
+      timeout: 600
+      categories: [web, scanning]
+
+  # Authentication testing
+  auth:
+    hydra:
+      description: Password brute-force testing
+      binary: hydra
+      timeout: 900
+      categories: [auth, bruteforce]
+    hashcat:
+      description: Password hash cracking
+      binary: hashcat
+      timeout: 1800
+      categories: [auth, hash]
+
+  # Binary analysis
+  binary:
+    checksec:
+      description: Binary security mitigation checker
+      binary: checksec
+      timeout: 30
+      categories: [binary, analysis]
+    strings:
+      description: Extract printable strings
+      binary: strings
+      timeout: 60
+      categories: [binary, strings]
+    objdump:
+      description: Binary disassembly
+      binary: objdump
+      timeout: 60
+      categories: [binary, disassembly]
+
+  # Cloud security
+  cloud:
+    prowler:
+      description: AWS security audit
+      binary: prowler
+      timeout: 1800
+      categories: [cloud, aws]
+    trivy:
+      description: Container vulnerability scanning
+      binary: trivy
+      timeout: 600
+      categories: [cloud, containers]
+    kube-bench:
+      description: Kubernetes CIS benchmark
+      binary: kube-bench
+      timeout: 300
+      categories: [cloud, kubernetes]

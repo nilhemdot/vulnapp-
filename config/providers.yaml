@@ -1,0 +1,10 @@
+# LLM provider configuration
+llm:
+  primary_model: "anthropic/claude-sonnet-4-20250514"
+  fallback_models:
+    - "openai/gpt-4o"
+    - "ollama_chat/llama3.1"
+  ollama_base_url: "http://localhost:11434"
+  temperature: 0.3
+  max_retries: 3
+  timeout: 60

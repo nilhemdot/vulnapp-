@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  orchestrator:
+    build: .
+    container_name: secorch-core
+    ports:
+      - "8000:8000"
+      - "8080:8080"
+    volumes:
+      - ./config:/app/config
+      - scan-results:/app/results
+      - cache-data:/app/cache
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - CACHE_DB=/app/cache/cache.db
+    depends_on:
+      - ollama
+      - kali-tools
+    networks:
+      - secorch-net
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: secorch-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+    networks:
+      - secorch-net
+
+  kali-tools:
+    image: vxcontrol/kali-linux:latest
+    container_name: secorch-kali
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - scan-results:/results
+      - /usr/share/wordlists:/wordlists:ro
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 8G
+    stdin_open: true
+    tty: true
+    networks:
+      - secorch-net
+
+networks:
+  secorch-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.0/16
+
+volumes:
+  scan-results:
+  cache-data:
+  ollama-models:
